@@ -19,31 +19,35 @@
  * @return le nouveau nœud créé
  */
 static struct tree_node_t * new_tree_node(void * data) {
-	// TO DO
+	struct tree_node_t * noeud = (struct tree_node_t *) malloc(sizeof(struct tree_node_t));
+	noeud->data=data;
+	noeud->left=NULL;
+	noeud->right=NULL;
+	return noeud;
 }
 
 void * get_tree_node_data(const struct tree_node_t * node) {
-	// TO DO
+	return node->data;
 }
 
 struct tree_node_t * get_left(const struct tree_node_t * node) {
-	// TO DO
+	return node->left
 }
 
 struct tree_node_t * get_right(const struct tree_node_t * node) {
-	// TO DO
+	return node->right;
 }
 
 void set_tree_node_data(struct tree_node_t * node, void * newData) {
-	// TO DO
+	node->data=newData;
 }
 
 void set_left(struct tree_node_t * node, struct tree_node_t * newLeft) {
-	// TO DO
+	node->left=newLeft;
 }
 
 void set_right(struct tree_node_t * node, struct tree_node_t * newRight) {
-	// TO DO
+	node->right=newRight;
 }
 
 /********************************************************************
@@ -51,7 +55,10 @@ void set_right(struct tree_node_t * node, struct tree_node_t * newRight) {
  ********************************************************************/
 
 struct tree_t * new_tree() {
-	// TO DO
+	struct tree_t * arbre = (struct tree_t *) malloc(sizeof(struct tree_t));
+	arbre->root=NULL;
+	arbre->size=NULL;
+	return arbre;
 }
 
 int tree_is_empty(const struct tree_t * T) {
