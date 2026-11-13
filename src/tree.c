@@ -31,7 +31,7 @@ void * get_tree_node_data(const struct tree_node_t * node) {
 }
 
 struct tree_node_t * get_left(const struct tree_node_t * node) {
-	return node->left
+	return node->left;
 }
 
 struct tree_node_t * get_right(const struct tree_node_t * node) {
@@ -62,27 +62,29 @@ struct tree_t * new_tree() {
 }
 
 int tree_is_empty(const struct tree_t * T) {
-	// TO DO
+	if (T->root == NULL && T->size == NULL)
+		return 1;
+	return 0;
 }
 
 unsigned int get_tree_size(const struct tree_t * T) {
-	// TO DO
+	return T->size;
 }
 
 struct tree_node_t * get_tree_root(const struct tree_t * T) {
-	// TO DO
+	return T->root;
 }
 
 void increase_tree_size(struct tree_t * T) {
-	// TO DO
+	T->size=T->size+1;
 }
 
 void decrease_tree_size(struct tree_t * T) {
-	// TO DO
+	T->size=T->size-1;
 }
 
 void set_tree_root(struct tree_t * T, struct tree_node_t * newRoot) {
-	// TO DO
+	T->root=newRoot;
 }
 
 /**
