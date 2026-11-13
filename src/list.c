@@ -116,7 +116,22 @@ void set_list_tail(struct list_t * L, struct list_node_t * newTail) {
 }
 
 void delete_list(struct list_t * L, void (*freeData)(void *)) {
-	// TO DO
+	assert(L);
+	if (freeData != NULL) {
+		while (!list_is_empty(L)) {
+			void * node = get_list_head(L);
+			remove_list_first(L);
+			free(node->data);
+			free(node);
+		}
+	} else {
+		while (!list_is_empty(L)) {
+			void * node = get_list_head(L);
+			remove_list_first(L);
+			free(node);
+		}
+	}
+	free(L);
 }
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
