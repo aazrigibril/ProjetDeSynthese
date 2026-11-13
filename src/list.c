@@ -71,9 +71,7 @@ struct list_t * new_list() {
 
 int list_is_empty(const struct list_t * L) {
 	assert(L);
-	if (L->size == 0) {
-		return 1;
-	}
+	if (L->size == 0) return 1;
 	return 0;
 }
 
@@ -165,15 +163,26 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 }
 
 void * list_remove_first(struct list_t * L) {
-	// TO DO
+	assert(L);
+	struct list_node_t * temp = get_list_head(L);
+	struct list_node_t * newHead = get_successor(temp);
+	set_list_head(L, newHead);
+	set_predecessor(newHead, NULL);
+	set_successor(temp, NULL);
 }
 
 void * list_remove_last(struct list_t * L) {
-	// TO DO
+	assert(L);
+	struct list_node_t * temp = get_list_tail(L);
+	struct list_node_t * newTail = get_predecessor(temp);
+	set_list_head(L, newTail);
+	set_successor(newTail, NULL);
+	set_predecessor(temp, NULL);
 }
 
 void * list_remove_node(struct list_t * L, struct list_node_t * node) {
-	// TO DO
+	assert(L && node);
+	struct list_node_t * pred = get_predecessor(node);
 }
 
 void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2) {
