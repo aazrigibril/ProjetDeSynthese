@@ -97,7 +97,21 @@ void set_tree_root(struct tree_t * T, struct tree_node_t * newRoot) {
  * @param[in] freeData 
  */
 static void free_subtree(struct tree_node_t * node, void (*freeData)(void *)) {
-	// TO DO
+	//cas de base
+	if (freeData!=NULL){
+		if (node->left==NULL && node->right==NULL){
+			free(node->data);
+			free(node);
+		}
+		free_subtree(node->left, 1);
+		free_subtree(node->right, 1);
+	} else if (freeData == NULL){
+		if (node->left==NULL && node->right==NULL){
+			free(node);
+		}
+		free_subtree(node->left, 1);
+		free_subtree(node->right, 1);
+	}
 }
 
 /**
