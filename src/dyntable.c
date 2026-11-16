@@ -109,13 +109,36 @@ static void scale_down(struct dyn_table_t * table) {
 
 
 void dyn_table_insert(struct dyn_table_t * table, void *data) {
-	// TO DO
+	assert(table);
+	if (dyn_table_is_full(table)) {
+		scale_up(table);
+		table->T = (void **) realloc(table->T, sizeof(void *) * table->size);
+		assert(table->T);
+	}
+	table->T[table->used] = data;
+	increase_dyn_table_used(table);
 }
 
 void * dyn_table_remove(struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	if (dyn_table_is_empty(table)) {
+		return NULL;
+	}
+	void * data = table->T[table->used - 1];
+	decrease_dyn_table_used(table);
+	if (table->used > 0 && table->used == table->size / 4) {
+		scale_down(table);
+		table->T = (void **) realloc(table->T, sizeof(void *) * table->size);
+		assert(table->T);
+	}
+	return data;
 }
 
 void dyn_table_swap_nodes_data(struct dyn_table_t * table, unsigned int pos1, unsigned int pos2) {
-	// TO DO
+	assert(table);
+	assert(pos1 < table->used);
+	assert(pos2 < table->used);
+	void * temp = table->T[pos1];
+	table->T[pos1] = table->T[pos2];
+	table->T[pos2] = temp;
 }
