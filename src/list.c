@@ -136,7 +136,12 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
 	assert(L);
-	
+	assert(viewData);
+	struct list_node_t * node = get_list_head(L);
+	while (node != NULL) {
+		viewData(node->data);
+		node = get_successor(node);
+	}
 }
 
 void list_insert_first(struct list_t * L, void * data) {
