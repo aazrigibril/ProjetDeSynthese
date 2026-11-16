@@ -10,55 +10,82 @@
  * dyn_table_t (Dynamic Table)
  ********************************************************************/
 struct dyn_table_t * new_dyn_table() {
-	// TO DO
+	struct dyn_table_t * table = (struct dyn_table_t *) malloc(sizeof(struct dyn_table_t));
+	assert(table);
+	table->T = (void **) malloc(sizeof(void *) * 1);
+	table->size = 1;
+	table->used = 0;
+	return table;
 }
 
 void * get_dyn_table_data(const struct dyn_table_t * table, unsigned int position) {
-	// TO DO
+	assert(table);
+	assert(position < table->used);
+	return table->T[position];
 }
 
 unsigned int get_dyn_table_size(const struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	return table->size;
 }
 
 unsigned int get_dyn_table_used(const struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	return table->used;
 }
 
 int dyn_table_is_empty(const struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	return table->used == 0;
 }
 
 int dyn_table_is_full(const struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	return table->used == table->size;
 }
 int dyn_table_is_quasi_empty(const struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	return table->used == 0;
 }
 
 void set_dyn_table_data(struct dyn_table_t * table, unsigned int position, void * newData) {
-	// TO DO
+	assert(table);
+	assert(position < table->used);
+	table->T[position] = newData;
 }
 
 void set_dyn_table_size(struct dyn_table_t * table, unsigned int newSize) {
-	// TO DO
+	assert(table);
+	table->size = newSize;
 }
 
 void increase_dyn_table_used(struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	table->used++;
 }
 
 void decrease_dyn_table_used(struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	table->used--;
 }
 
 
 void view_dyn_table(const struct dyn_table_t * table, void (*viewData)(const void *)) {
-	// TO DO
+	assert(table);
+	assert(viewData);
+	for (unsigned int i = 0; i < table->used; i++) {
+		viewData(table->T[i]);
+	}
 }
 
 void delete_dyn_table(struct dyn_table_t * table, void (*freeData)(void *)) {
-	// TO DO
+	assert(table);
+	assert(freeData);
+	for (unsigned int i = 0; i < table->used; i++) {
+		freeData(table->T[i]);
+	}
+	free(table->T);
+	free(table);
 }
 
 /**
@@ -67,7 +94,7 @@ void delete_dyn_table(struct dyn_table_t * table, void (*freeData)(void *)) {
  * @param table
  */
 static void scale_up(struct dyn_table_t * table) {
-	// TO DO
+	table->size *= 2;
 }
 
 
@@ -77,18 +104,41 @@ static void scale_up(struct dyn_table_t * table) {
  * @param table
  */
 static void scale_down(struct dyn_table_t * table) {
-	// TO DO
+	table->size /= 2;
 }
 
 
 void dyn_table_insert(struct dyn_table_t * table, void *data) {
-	// TO DO
+	assert(table);
+	if (dyn_table_is_full(table)) {
+		scale_up(table);
+		table->T = (void **) realloc(table->T, sizeof(void *) * table->size);
+		assert(table->T);
+	}
+	table->T[table->used] = data;
+	increase_dyn_table_used(table);
 }
 
 void * dyn_table_remove(struct dyn_table_t * table) {
-	// TO DO
+	assert(table);
+	if (dyn_table_is_empty(table)) {
+		return NULL;
+	}
+	void * data = table->T[table->used - 1];
+	decrease_dyn_table_used(table);
+	if (table->used > 0 && table->used == table->size / 4) {
+		scale_down(table);
+		table->T = (void **) realloc(table->T, sizeof(void *) * table->size);
+		assert(table->T);
+	}
+	return data;
 }
 
 void dyn_table_swap_nodes_data(struct dyn_table_t * table, unsigned int pos1, unsigned int pos2) {
-	// TO DO
+	assert(table);
+	assert(pos1 < table->used);
+	assert(pos2 < table->used);
+	void * temp = table->T[pos1];
+	table->T[pos1] = table->T[pos2];
+	table->T[pos2] = temp;
 }
