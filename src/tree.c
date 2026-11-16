@@ -118,7 +118,11 @@ static void free_subtree(struct tree_node_t * node, void (*freeData)(void *)) {
  * NB : Utilisez la procédure récursive free_subtree.
  */
 void delete_tree(struct tree_t * T, void (*freeData)(void *)) {
-	// TO DO
+	free_subtree( T->root->left, freeData);
+	free_subtree( T->root->right, freeData);
+	free(T->root);
+	free(T->size);
+	free(T);
 }
 
 /**
@@ -131,7 +135,14 @@ void delete_tree(struct tree_t * T, void (*freeData)(void *)) {
  * @param[in] viewData 
  */
 static void view_preorder(const struct tree_node_t * node, void (*viewData)(const void *)) {
-	// TO DO
+	if (node == NULL)
+        return;
+	
+	viewData(node);
+	if (!tree_is_empty(node->left))
+		view_preorder(node->left, viewData);
+	if (!tree_is_empty(node->right))
+		view_preorder(node->right, viewData);
 }
 
 /**
@@ -144,7 +155,14 @@ static void view_preorder(const struct tree_node_t * node, void (*viewData)(cons
  * @param[in] viewData 
  */
 static void view_inorder(const struct tree_node_t * node, void (*viewData)(const void *)) {
-	// TO DO
+	if (node == NULL)
+        return;
+	
+	if (!tree_is_empty(node->left))
+		view_inorder(node->left, viewData);
+	viewData(node);
+	if (!tree_is_empty(node->right))
+		view_inorder(node->right, viewData);
 }
 
 /**
@@ -157,11 +175,29 @@ static void view_inorder(const struct tree_node_t * node, void (*viewData)(const
  * @param[in] viewData 
  */
 static void view_postorder(const struct tree_node_t * node, void (*viewData)(const void *)) {
-	// TO DO
+	if (node == NULL)
+        return;
+
+	if (!tree_is_empty(node->left))
+		view_inorder(node->left, viewData);
+	if (!tree_is_empty(node->right))
+		view_inorder(node->right, viewData);
+	viewData(node);
 }
 
 static void view_level_order(const struct tree_node_t * node, void (*viewData)(const void *), int level) {
-	// TO DO
+    if (node == NULL)
+        return;
+
+    if (level == 0) {
+        viewData(node->data);
+        return;
+    }
+
+    view_level_order(node->left, viewData, level - 1);
+    view_level_order(node->right, viewData, level - 1);
+
+	
 }
 
 /**
@@ -169,7 +205,14 @@ static void view_level_order(const struct tree_node_t * node, void (*viewData)(c
  * Rappel : order = 0 (view_preorder), 1 (view_postorder), 2 (view_inorder)
  */
 void view_tree(const struct tree_t * T, void (*viewData)(const void *), int order) {
-	// TO DO
+	if (order==0)
+		view_preorder(T->root, viewData);
+	else if (order==1)
+		view_postorder(T->root, viewData);
+	else if (order==2)
+		view_inorder(T->root, viewData);
+	else
+		ShowMessage("Erreur : l'ordre d'affichage doit être 0, 1 ou 2.", 1);
 }
 
 /**
