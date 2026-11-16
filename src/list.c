@@ -119,14 +119,14 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 	assert(L);
 	if (freeData != NULL) {
 		while (!list_is_empty(L)) {
-			void * node = get_list_head(L);
+			struct list_node_t * node = get_list_head(L);
 			remove_list_first(L);
-			free(node->data);
+			freeData(node->data);
 			free(node);
 		}
 	} else {
 		while (!list_is_empty(L)) {
-			void * node = get_list_head(L);
+			struct list_node_t * node = get_list_head(L);
 			remove_list_first(L);
 			free(node);
 		}
@@ -135,7 +135,8 @@ void delete_list(struct list_t * L, void (*freeData)(void *)) {
 }
 
 void view_list(const struct list_t * L, void (*viewData)(const void *)) {
-	// TO DO
+	assert(L);
+	
 }
 
 void list_insert_first(struct list_t * L, void * data) {
@@ -208,5 +209,13 @@ void list_swap_nodes_data(struct list_node_t * node1, struct list_node_t * node2
 }
 
 int list_data_exist(struct list_t * L, void * data) {
-	// TO DO
+	assert(L && data);
+	struct list_node_t * node = get_list_head(L);
+	while (node != NULL) {
+		if (node->data == data) {
+			return 1;
+		}
+		node = get_successor(node);
+	}
+	return 0;
 }
