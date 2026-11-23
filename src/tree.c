@@ -236,14 +236,32 @@ void view_tree(const struct tree_t * T, void (*viewData)(const void *), int orde
  * @return le nœud \p node mis à jour
  */
 static struct tree_node_t * insert_into_subtree(struct tree_node_t * node, unsigned int position, void * data) {
-	// TO DO
+    assert(position >= 0);
+    if (node == NULL){
+        struct tree_node_t * newNode =malloc(sizeof(struct tree_node_t));
+        assert(newNode);
+        newNode->data = data;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
+    }
+
+    if (position % 2 == 1) {
+        node->left = insert_into_subtree(node->left,(position - 1)/2, data);
+    }
+    else {
+        node->right = insert_into_subtree(node->right, (position - 2)/2, data);
+    }
+    return node;
 }
+
 
 /**
  * NB : Utilisez la fonction récursive insert_into_subtree afin de lancer l'insertion.
  */
 void tree_insert(struct tree_t * T, void* data) {
-	// TO DO
+	T->root = insert_into_subtree(T->root, T->size, data);
+	T->size++;
 }
 
 /**
@@ -267,14 +285,31 @@ void tree_insert(struct tree_t * T, void* data) {
  * @return le nœud \p node mis à jour
  */
 static struct tree_node_t * remove_from_subtree(struct tree_node_t * node, unsigned int position, void** data) {
-	// TO DO
+	assert(node);
+    if (position == 0){
+		*data = node->data;
+        free(node);
+        return NULL;
+    }
+
+    if (position % 2 == 1) {
+        node->left = insert_into_subtree(node->left,(position - 1)/2, data);
+    }
+    else {
+        node->right = insert_into_subtree(node->right, (position - 2)/2, data);
+    }
+    return node;
 }
 
 /**
  * NB : Utilisez la fonction récursive remove_from_subtree afin de lancer la suppression.
  */
 void * tree_remove(struct tree_t * T) {
-	// TO DO
+	assert(T->size > 0);
+	void * data=NULL;
+	T->root = remove_from_subtree(T->root, T->size - 1, &data);
+	T->size--;
+	return data;
 }
 
 /**
@@ -296,16 +331,31 @@ void * tree_remove(struct tree_t * T) {
  * @return le dernier nœud de l'arbre
  */
 static struct tree_node_t * get_tree_node_at_position(struct tree_node_t * node, unsigned int position) {
-	// TO DO
+	assert(node);
+    if (position == 0) {
+        return node;
+    }
+
+    if (position % 2 == 1) {
+        return get_tree_node_at_position(node->left, (position - 1) / 2);
+    }
+    else {
+        return get_tree_node_at_position(node->right, (position - 2) / 2);
+    }
 }
 
 /**
  * NB : Utilisez la fonction récursive get_tree_node_at_position afin de lancer la recherche.
  */
 struct tree_node_t * tree_find_node(struct tree_t * T, unsigned int position) {
-	// TO DO
+	assert(position < T->size);
+	return get_tree_node_at_position(T->root, position);
 }
 
 void tree_swap_nodes_data(struct tree_node_t * node1, struct tree_node_t * node2) {
-	// TO DO
+	assert(node1);
+	assert(node2);
+	void*temp=node1->data;
+	node1->data=node2->data;
+	node2->data=temp;
 }
