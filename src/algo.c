@@ -22,7 +22,80 @@ static void view_dijkstra_heap_node(const void * node) {
 }
 
 void Dijkstra(graph G, const char * source_name, int heap_type) {
-	// TO DO
+	switch (heap_type) {
+		case 0:
+			
+			break;
+		case 1:
+			struct dyn_table_t * visited = dyn_table_create();
+			for (int i = 0; i < get_graph_vertex_count(G); i++) {
+				struct vertex_t * id = get_vertex_by_index(G, i);
+				set_vertex_total_distance(id, INFINITY);
+				dyn_table_set(visited, id->id, false);
+				set_vertex_predecessor(id, NULL);
+				
+			set_vertex_total_distance(get_vertex_by_id(G, source_name), 0);
+
+			for (int i=0; i < get_graph_vertex_count(G); i++) {
+				struct vertex_t * u = get_vertex_with_min_total_distance(G, visited);
+				dyn_table_set(visited, u->id, true);
+
+				for (int j=0; j < get_vertex_adjacent_count(u); j++) {
+					struct vertex_t * v = get_vertex_adjacent(u, j);
+					if (!dyn_table_get(visited, v->id)) {
+						unsigned long alt = get_vertex_total_distance(u) + get_edge_weight(u, v);
+						if (alt < get_vertex_total_distance(v)) {
+							set_vertex_total_distance(v, alt);
+							set_vertex_predecessor(v, u);
+						}
+					}
+				}
+			}
+			for (int i=0; i < get_graph_vertex_count(G); i++) {
+				struct vertex_t * v = get_vertex_by_index(G, i);
+				if (get_vertex_total_distance(v) == INFINITY) {
+					printf("Vertex %s is unreachable from source %s\n", get_vertex_id(v), source_name);
+				} else {
+					printf("Vertex %s: total distance = %lu, predecesseur = %s\n", get_vertex_id(v), get_vertex_total_distance(v), get_vertex_predecessor(v) ? get_vertex_id(get_vertex_predecessor(v)) : "NULL");
+				}
+			}
+			break;
+					struct dyn_table_t * visited = dyn_table_create();
+			for (int i = 0; i < get_graph_vertex_count(G); i++) {
+				struct vertex_t * id = get_vertex_by_index(G, i);
+				set_vertex_total_distance(id, INFINITY);
+				dyn_table_set(visited, id->id, false);
+				set_vertex_predecessor(id, NULL);
+				
+			set_vertex_total_distance(get_vertex_by_id(G, source_name), 0);
+
+			for (int i=0; i < get_graph_vertex_count(G); i++) {
+				struct vertex_t * u = get_vertex_with_min_total_distance(G, visited);
+				dyn_table_set(visited, u->id, true);
+
+				for (int j=0; j < get_vertex_adjacent_count(u); j++) {
+					struct vertex_t * v = get_vertex_adjacent(u, j);
+					if (!dyn_table_get(visited, v->id)) {
+						unsigned long alt = get_vertex_total_distance(u) + get_edge_weight(u, v);
+						if (alt < get_vertex_total_distance(v)) {
+							set_vertex_total_distance(v, alt);
+							set_vertex_predecessor(v, u);
+						}
+					}
+				}
+			}
+			for (int i=0; i < get_graph_vertex_count(G); i++) {
+				struct vertex_t * v = get_vertex_by_index(G, i);
+				if (get_vertex_total_distance(v) == INFINITY) {
+					printf("Vertex %s is unreachable from source %s\n", get_vertex_id(v), source_name);
+				} else {
+					printf("Vertex %s: total distance = %lu, predecesseur = %s\n", get_vertex_id(v), get_vertex_total_distance(v), get_vertex_predecessor(v) ? get_vertex_id(get_vertex_predecessor(v)) : "NULL");
+				}
+			}
+			break;
+		}
+	}
+}
 }
 
 void view_solution(graph G, const char * source_name) {
