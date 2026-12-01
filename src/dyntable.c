@@ -43,9 +43,10 @@ int dyn_table_is_full(const struct dyn_table_t * table) {
 	assert(table);
 	return table->used == table->size;
 }
+
 int dyn_table_is_quasi_empty(const struct dyn_table_t * table) {
 	assert(table);
-	return table->used == 0;
+	return table->used == 1;
 }
 
 void set_dyn_table_data(struct dyn_table_t * table, unsigned int position, void * newData) {

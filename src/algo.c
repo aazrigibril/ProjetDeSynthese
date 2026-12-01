@@ -21,7 +21,7 @@ static void view_dijkstra_heap_node(const void * node) {
 }
 
 void Dijkstra(graph G, const char * source_name, int heap_type) {
-	// TO DO
+	
 }
 
 void view_solution(graph G, const char * source_name) {
