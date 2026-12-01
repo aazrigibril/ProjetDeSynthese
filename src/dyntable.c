@@ -13,6 +13,7 @@ struct dyn_table_t * new_dyn_table() {
 	struct dyn_table_t * table = (struct dyn_table_t *) malloc(sizeof(struct dyn_table_t));
 	assert(table);
 	table->T = (void **) malloc(sizeof(void *) * 1);
+	// verification allocation de Table->T
 	table->size = 1;
 	table->used = 0;
 	return table;
@@ -43,9 +44,10 @@ int dyn_table_is_full(const struct dyn_table_t * table) {
 	assert(table);
 	return table->used == table->size;
 }
+
 int dyn_table_is_quasi_empty(const struct dyn_table_t * table) {
 	assert(table);
-	return table->used == 0;
+	return table->used < table->size / 4;
 }
 
 void set_dyn_table_data(struct dyn_table_t * table, unsigned int position, void * newData) {
@@ -80,9 +82,10 @@ void view_dyn_table(const struct dyn_table_t * table, void (*viewData)(const voi
 
 void delete_dyn_table(struct dyn_table_t * table, void (*freeData)(void *)) {
 	assert(table);
-	assert(freeData);
-	for (unsigned int i = 0; i < table->used; i++) {
-		freeData(table->T[i]);
+	if (freeData != NULL) {
+		for (unsigned int i = 0; i < table->used; i++) {
+			freeData(table->T[i]);
+		}
 	}
 	free(table->T);
 	free(table);
@@ -116,6 +119,7 @@ void dyn_table_insert(struct dyn_table_t * table, void *data) {
 		assert(table->T);
 	}
 	table->T[table->used] = data;
+	
 	increase_dyn_table_used(table);
 }
 
