@@ -81,9 +81,10 @@ void view_dyn_table(const struct dyn_table_t * table, void (*viewData)(const voi
 
 void delete_dyn_table(struct dyn_table_t * table, void (*freeData)(void *)) {
 	assert(table);
-	assert(freeData);
-	for (unsigned int i = 0; i < table->used; i++) {
-		freeData(table->T[i]);
+	if (freeData != NULL) {
+		for (unsigned int i = 0; i < table->used; i++) {
+			freeData(table->T[i]);
+		}
 	}
 	free(table->T);
 	free(table);
