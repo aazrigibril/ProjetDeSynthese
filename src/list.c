@@ -179,6 +179,7 @@ void list_insert_after(struct list_t * L, void * data, struct list_node_t * node
 	struct list_node_t * newNode = new_list_node(data);
 	struct list_node_t * temp = node->successor;
 	set_successor(node, newNode);
+	set_predecessor(newNode, node);
 	set_predecessor(temp, newNode);
 	set_successor(newNode, temp);
 }
