@@ -13,6 +13,7 @@ struct dyn_table_t * new_dyn_table() {
 	struct dyn_table_t * table = (struct dyn_table_t *) malloc(sizeof(struct dyn_table_t));
 	assert(table);
 	table->T = (void **) malloc(sizeof(void *) * 1);
+	// verification allocation de Table->T
 	table->size = 1;
 	table->used = 0;
 	return table;
@@ -118,6 +119,7 @@ void dyn_table_insert(struct dyn_table_t * table, void *data) {
 		assert(table->T);
 	}
 	table->T[table->used] = data;
+	
 	increase_dyn_table_used(table);
 }
 
